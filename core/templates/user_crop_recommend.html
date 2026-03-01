@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation - AgriBot</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+                        body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: { DEFAULT: "hsl(152 45% 28%)", foreground: "hsl(80 30% 97%)" },
+                        border: "hsl(80 15% 88%)",
+                        background: "hsl(80 25% 97%)",
+                        foreground: "hsl(150 30% 10%)",
+                        muted: { DEFAULT: "hsl(80 15% 92%)", foreground: "hsl(150 10% 40%)" },
+                        accent: { DEFAULT: "hsl(152 30% 90%)", foreground: "hsl(152 45% 20%)" },
+                    },
+                    animation: {
+                        "fade-up": "fadeUp 0.6s ease-out both",
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            from: { opacity: 0, transform: 'translateY(24px)' },
+                            to: { opacity: 1, transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/css">
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: hsl(80 25% 97%); color: hsl(150 30% 10%); }
+        .glass-card { background: hsla(80, 20%, 99%, 0.8); backdrop-filter: blur(12px); border: 1px solid hsla(80, 15%, 88%, 0.5); border-radius: 1rem; box-shadow: 0 4px 24px -4px hsl(150 30% 10% / 0.08); }
+        .btn-primary-gradient { background: linear-gradient(135deg, hsl(152 45% 28%), hsl(120 35% 40%)); color: white; border-radius: 1rem; transition: all 0.3s; display: flex; align-items: center; justify-content: center; }
+        .btn-primary-gradient:hover { transform: scale(1.02); filter: brightness(1.1); }
+        .section-padding { padding: 5rem 1.5rem; }
+    </style>
+</head>
+<body class="min-h-screen bg-background flex items-center justify-center section-padding">
+
+    <div class="w-full max-w-xl animate-fade-up">
+        <a href="{% url 'user_dashboard' %}" class="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-6 transition-colors">
+            <i data-lucide="arrow-left" class="w-4.5 h-4.5"></i> Back to Dashboard
+        </a>
+
+        <div class="glass-card p-8 md:p-10">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
+                    <i data-lucide="sprout" class="text-primary w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-display font-bold text-foreground">Crop Recommendation</h1>
+                    <p class="text-sm text-muted-foreground">Enter soil & weather data to find the best crop</p>
+                </div>
+            </div>
+
+            <form action="{% url 'crop_recommendation' %}" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {% csrf_token %}
+                
+                <div class="space-y-1.5">
+                    <label class="text-sm font-medium text-foreground/80">Nitrogen</label>
+                    <input name="nitrogen" type="number" step="any" required placeholder="e.g. 90" class="flex h-10 w-full rounded-xl border border-border/60 bg-background/60 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-sm font-medium text-foreground/80">Phosphorous</label>
+                    <input name="phosphorus" type="number" step="any" required placeholder="e.g. 42" class="flex h-10 w-full rounded-xl border border-border/60 bg-background/60 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-sm font-medium text-foreground/80">Potassium</label>
+                    <input name="potassium" type="number" step="any" required placeholder="e.g. 43" class="flex h-10 w-full rounded-xl border border-border/60 bg-background/60 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-sm font-medium text-foreground/80">Temperature (°C)</label>
+                    <input name="temperature" type="number" step="any" required placeholder="e.g. 25.5" class="flex h-10 w-full rounded-xl border border-border/60 bg-background/60 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-sm font-medium text-foreground/80">Humidity (%)</label>
+                    <input name="humidity" type="number" step="any" required placeholder="e.g. 80" class="flex h-10 w-full rounded-xl border border-border/60 bg-background/60 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="text-sm font-medium text-foreground/80">Soil pH</label>
+                    <input name="ph" type="number" step="any" required placeholder="e.g. 6.5" class="flex h-10 w-full rounded-xl border border-border/60 bg-background/60 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all">
+                </div>
+                <div class="space-y-1.5 sm:col-span-2">
+                    <label class="text-sm font-medium text-foreground/80">Rainfall (mm)</label>
+                    <input name="rainfall" type="number" step="any" required placeholder="e.g. 200" class="flex h-10 w-full rounded-xl border border-border/60 bg-background/60 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all">
+                </div>
+                
+                {% if error %}
+                <div class="sm:col-span-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm text-center">
+                    {{ error }}
+                </div>
+                {% endif %}
+                
+                <div class="sm:col-span-2 pt-2">
+                    <button type="submit" class="w-full btn-primary-gradient h-12 text-base font-semibold shadow-lg">
+                        Predict Best Crop
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,603 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriBot Intelligence Hub</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: ["class"],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+                        body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        border: "hsl(var(--border))",
+                        input: "hsl(var(--input))",
+                        ring: "hsl(var(--ring))",
+                        background: "hsl(var(--background))",
+                        foreground: "hsl(var(--foreground))",
+                        primary: {
+                            DEFAULT: "hsl(var(--primary))",
+                            foreground: "hsl(var(--primary-foreground))",
+                        },
+                        secondary: {
+                            DEFAULT: "hsl(var(--secondary))",
+                            foreground: "hsl(var(--secondary-foreground))",
+                        },
+                        accent: {
+                            DEFAULT: "hsl(var(--accent))",
+                            foreground: "hsl(var(--accent-foreground))",
+                        },
+                        destructive: {
+                            DEFAULT: "hsl(var(--destructive))",
+                            foreground: "hsl(var(--destructive-foreground))",
+                        },
+                        muted: {
+                            DEFAULT: "hsl(var(--muted))",
+                            foreground: "hsl(var(--muted-foreground))",
+                        },
+                        card: {
+                            DEFAULT: "hsl(var(--card))",
+                            foreground: "hsl(var(--card-foreground))",
+                        },
+                        leaf: "hsl(var(--leaf))",
+                        earth: "hsl(var(--earth))",
+                        warm: "hsl(var(--warm))",
+                        cream: "hsl(var(--cream))",
+                        footer: "hsl(var(--footer))",
+                    },
+                    borderRadius: {
+                        lg: "var(--radius)",
+                        md: "calc(var(--radius) - 2px)",
+                        sm: "calc(var(--radius) - 4px)",
+                    },
+                    keyframes: {
+                        float: {
+                            "0%, 100%": { transform: "translateY(0)" },
+                            "50%": { transform: "translateY(-8px)" },
+                        },
+                        "pulse-glow": {
+                            "0%, 100%": { boxShadow: "0 0 0 0 hsl(152 45% 28% / 0.4)" },
+                            "50%": { boxShadow: "0 0 0 12px hsl(152 45% 28% / 0)" },
+                        },
+                        fadeUp: {
+                            from: { opacity: 0, transform: 'translateY(24px)' },
+                            to: { opacity: 1, transform: 'translateY(0)' }
+                        },
+                        slideInRight: {
+                            from: { opacity: 0, transform: 'translateX(24px)' },
+                            to: { opacity: 1, transform: 'translateX(0)' }
+                        }
+                    },
+                    animation: {
+                        float: "float 3s ease-in-out infinite",
+                        "pulse-glow": "pulse-glow 2s ease-in-out infinite",
+                        "fade-up": "fadeUp 0.6s ease-out both",
+                        "slide-in-right": "slideInRight 0.5s ease-out both",
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style type="text/css">
+        /* CSS Variables from index.css */
+        :root {
+            --background: 80 25% 97%;
+            --foreground: 150 30% 10%;
+            --card: 80 20% 99%;
+            --card-foreground: 150 30% 10%;
+            --primary: 152 45% 28%;
+            --primary-foreground: 80 30% 97%;
+            --secondary: 42 60% 56%;
+            --secondary-foreground: 150 30% 10%;
+            --muted: 80 15% 92%;
+            --muted-foreground: 150 10% 40%;
+            --accent: 152 30% 90%;
+            --accent-foreground: 152 45% 20%;
+            --destructive: 0 84.2% 60.2%;
+            --destructive-foreground: 210 40% 98%;
+            --border: 80 15% 88%;
+            --input: 80 15% 88%;
+            --ring: 152 45% 28%;
+            --radius: 1rem;
+            --leaf: 120 35% 40%;
+            --earth: 30 40% 30%;
+            --warm: 42 80% 62%;
+            --cream: 45 40% 94%;
+            --footer: 150 35% 12%;
+            --gradient-hero: linear-gradient(135deg, hsl(152 45% 28%), hsl(120 35% 40%));
+            --shadow-card: 0 4px 24px -4px hsl(150 30% 10% / 0.08);
+            --glass-bg: 80 25% 99% / 0.7;
+            --glass-border: 80 15% 88% / 0.5;
+        }
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: hsl(var(--background)); color: hsl(var(--foreground)); }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; }
+        
+        .glass { background: hsla(var(--glass-bg)); backdrop-filter: blur(16px); border: 1px solid hsla(var(--glass-border)); }
+        .glass-card { background: hsla(var(--card), 0.8); backdrop-filter: blur(12px); border: 1px solid hsla(var(--border), 0.5); border-radius: 1rem; box-shadow: var(--shadow-card); }
+        .gradient-text { background-clip: text; -webkit-background-clip: text; color: transparent; background-image: var(--gradient-hero); }
+        .btn-primary-gradient { background-image: var(--gradient-hero); color: hsl(var(--primary-foreground)); border-radius: 1rem; transition: all 0.3s; }
+        .btn-primary-gradient:hover { transform: scale(1.05); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .section-padding { padding: 5rem 1.5rem; }
+        @media (min-width: 768px) { .section-padding { padding: 5rem 3rem; } }
+        @media (min-width: 1024px) { .section-padding { padding: 5rem 5rem; } }
+    </style>
+</head>
+<body>
+
+    <header class="fixed top-0 left-0 right-0 z-50 glass">
+        <nav class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#home" class="flex items-center gap-2 group">
+                <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center">
+                    <span class="text-primary-foreground font-display font-bold text-lg">A</span>
+                </div>
+                <span class="font-display font-bold text-xl text-foreground group-hover:text-primary transition-colors">AgriBot</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-1">
+                <a href="#home" class="px-4 py-2 rounded-xl text-sm font-medium bg-accent text-accent-foreground transition-all">Home</a>
+                <a href="#features" class="px-4 py-2 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-all">About Us</a>
+
+                <div class="relative group/dropdown">
+                    <button class="flex items-center gap-1 px-4 py-2 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-all">
+                        Prediction
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 group-hover/dropdown:rotate-180"></i>
+                    </button>
+                    <div class="absolute top-full left-0 mt-1 w-52 glass-card p-2 opacity-0 invisible group-hover/dropdown:opacity-100 group-hover/dropdown:visible transition-all duration-200">
+                        <a href="{% url 'crop_recommendation' %}" class="block w-full text-left px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent rounded-xl transition-colors">Crop Prediction</a>
+                        <a href="{% url 'fertilizer_recommendation' %}" class="block w-full text-left px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent rounded-xl transition-colors">Fertilizer Prediction</a>
+                        <a href="{% url 'disease_prediction' %}" class="block w-full text-left px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent rounded-xl transition-colors">Disease Prediction</a>
+                    </div>
+                </div>
+
+                <button onclick="toggleChat()" class="px-4 py-2 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-all">Chatbot</button>
+            </div>
+
+            <div class="hidden md:flex items-center gap-2">
+                <button class="p-2.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"><i data-lucide="search" class="w-[18px] h-[18px]"></i></button>
+                <button class="p-2.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"><i data-lucide="user" class="w-[18px] h-[18px]"></i></button>
+                <button class="p-2.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-muted transition-colors relative">
+                    <i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i>
+                    <span class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-secondary text-[10px] font-bold flex items-center justify-center text-secondary-foreground">0</span>
+                </button>
+            </div>
+
+            <button class="md:hidden p-2 rounded-xl text-muted-foreground hover:text-foreground" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" id="mobile-menu-icon" class="w-[22px] h-[22px]"></i>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-border/50 p-4 animate-fade-up">
+            <div class="flex flex-col gap-1">
+                <a href="{% url 'user_dashboard' %}" class="px-4 py-3 rounded-xl text-sm font-medium bg-accent text-accent-foreground">Home</a>
+                <a href="{% url 'crop_recommendation' %}" class="px-4 py-3 rounded-xl text-sm text-muted-foreground pl-8">Crop Prediction</a>
+                <a href="{% url 'fertilizer_recommendation' %}" class="px-4 py-3 rounded-xl text-sm text-muted-foreground pl-8">Fertilizer Prediction</a>
+                <a href="{% url 'disease_prediction' %}" class="px-4 py-3 rounded-xl text-sm text-muted-foreground pl-8">Disease Prediction</a>
+                <button onclick="toggleChat()" class="px-4 py-3 rounded-xl text-sm font-medium text-muted-foreground text-left">Chatbot</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="min-h-screen flex items-center section-padding pt-28 lg:pt-20">
+            <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="animate-fade-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-accent text-accent-foreground text-sm font-medium mb-6">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        AI-Powered Agriculture
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-tight text-foreground mb-6">
+                        Farmer Queries, 
+                        <span class="gradient-text">Crop Suggestions</span>, 
+                        and Disease Prediction.
+                    </h1>
+                    <p class="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
+                        Transform your farming with intelligent ML-powered predictions and a real-time AI assistant that understands your crops, soil, and climate.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="{% url 'user_dashboard' %}" class="btn-primary-gradient inline-flex items-center gap-2 px-8 py-3">
+                            Explore Services
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#features" class="px-8 py-3 rounded-2xl font-semibold border border-border text-foreground hover:bg-muted transition-all duration-300">
+                            Learn More
+                        </a>
+                    </div>
+                    <div class="mt-10 flex items-center gap-8 text-sm text-muted-foreground">
+                        <div>
+                            <span class="block text-2xl font-display font-bold text-foreground">10K+</span>
+                            Farmers Served
+                        </div>
+                        <div class="w-px h-10 bg-border"></div>
+                        <div>
+                            <span class="block text-2xl font-display font-bold text-foreground">95%</span>
+                            Prediction Accuracy
+                        </div>
+                        <div class="w-px h-10 bg-border"></div>
+                        <div>
+                            <span class="block text-2xl font-display font-bold text-foreground">24/7</span>
+                            AI Support
+                        </div>
+                    </div>
+                </div>
+
+                <div class="animate-slide-in-right relative">
+                    <div class="relative inline-block w-full">
+                        <div class="rounded-[2rem] overflow-hidden shadow-2xl border border-white/10 aspect-[16/9] sm:aspect-auto">
+                            <img
+                                src="{% static 'assets/hero-farm.jpg' %}"
+                                alt="Advanced agricultural technology"
+                                class="w-full h-auto object-cover block"
+                                loading="eager"
+                            />
+                        </div>
+
+                        <div class="absolute -bottom-6 -left-6 z-20 min-w-[240px] animate-float">
+                            <div class="glass-card p-5 flex items-center gap-4 bg-white/70 backdrop-blur-md border border-white/40 shadow-xl rounded-3xl">
+                                <div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+                                    <i data-lucide="sparkles" class="w-6 h-6 text-primary"></i>
+                                </div>
+                                <div class="flex flex-col gap-0.5 text-left">
+                                    <p class="text-[11px] uppercase tracking-[0.05em] text-muted-foreground font-bold leading-none">Diagnosis</p>
+                                    <p class="text-base font-bold text-foreground leading-tight whitespace-nowrap">Early Blight — 98%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section-padding bg-[hsl(var(--cream))]">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-14 animate-fade-up">
+                    <p class="text-sm font-semibold text-primary tracking-wide uppercase mb-3">
+                        Why AgriBot
+                    </p>
+                    <h2 class="text-3xl md:text-4xl font-display font-bold text-foreground">
+                        Chatbot Features
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glass-card p-8 text-center group hover:scale-[1.02] transition-transform duration-300 animate-fade-up" style="animation-delay: 0.1s;">
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-primary/20 transition-colors">
+                            <i data-lucide="leaf" class="w-[26px] h-[26px] text-primary"></i>
+                        </div>
+                        <h3 class="text-lg font-display font-bold text-foreground mb-3">
+                            Easy to Understand
+                        </h3>
+                        <p class="text-sm text-muted-foreground leading-relaxed">
+                            Simple, jargon-free insights delivered in your language. Our AI breaks down complex crop science into actionable advice any farmer can follow.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-8 text-center group hover:scale-[1.02] transition-transform duration-300 animate-fade-up" style="animation-delay: 0.2s;">
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-primary/20 transition-colors">
+                            <i data-lucide="sprout" class="w-[26px] h-[26px] text-primary"></i>
+                        </div>
+                        <h3 class="text-lg font-display font-bold text-foreground mb-3">
+                            Suggest Schemes
+                        </h3>
+                        <p class="text-sm text-muted-foreground leading-relaxed">
+                            Stay informed about the latest government schemes, subsidies, and programs tailored to your region and crop type — never miss an opportunity.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-8 text-center group hover:scale-[1.02] transition-transform duration-300 animate-fade-up" style="animation-delay: 0.3s;">
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-primary/20 transition-colors">
+                            <i data-lucide="shield-check" class="w-[26px] h-[26px] text-primary"></i>
+                        </div>
+                        <h3 class="text-lg font-display font-bold text-foreground mb-3">
+                            Protects Privacy
+                        </h3>
+                        <p class="text-sm text-muted-foreground leading-relaxed">
+                            Your farm data stays yours. We use end-to-end encryption and never share personal information with third parties.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="services" class="section-padding">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-14 animate-fade-up">
+                    <p class="text-sm font-semibold text-primary tracking-wide uppercase mb-3">
+                        Our Services
+                    </p>
+                    <h2 class="text-3xl md:text-4xl font-display font-bold text-foreground">
+                        Intelligent Farming Solutions
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glass-card overflow-hidden group hover:scale-[1.02] transition-transform duration-300 animate-fade-up" style="animation-delay: 0.1s;">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img
+                                src="{% static 'assets/crop-recommendation.jpg' %}"
+                                alt="AI-powered crop recommendation system on tablet in farmer's hands"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="p-6 text-left">
+                            <h3 class="text-lg font-display font-bold text-foreground mb-2">
+                                Crop Recommendation
+                            </h3>
+                            <p class="text-sm text-muted-foreground leading-relaxed mb-4">
+                                Our ML model analyzes soil nutrients, rainfall, temperature, and humidity to recommend the most suitable crops for your farm — maximizing yield and profit.
+                            </p>
+                            <a href="{% url 'crop_recommendation' %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-3 transition-all duration-200">
+                                Learn More <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card overflow-hidden group hover:scale-[1.02] transition-transform duration-300 animate-fade-up" style="animation-delay: 0.2s;">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img
+                                src="{% static 'assets/fertilizer-prediction.jpg' %}"
+                                alt="Smart soil testing equipment for fertilizer prediction"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="p-6 text-left">
+                            <h3 class="text-lg font-display font-bold text-foreground mb-2">
+                                Fertilizer Prediction
+                            </h3>
+                            <p class="text-sm text-muted-foreground leading-relaxed mb-4">
+                                Get precise fertilizer recommendations based on soil composition and crop requirements. Reduce waste, lower costs, and improve soil health season after season.
+                            </p>
+                            <a href="{% url 'fertilizer_recommendation' %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-3 transition-all duration-200">
+                                Learn More <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card overflow-hidden group hover:scale-[1.02] transition-transform duration-300 animate-fade-up" style="animation-delay: 0.3s;">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img
+                                src="{% static 'assets/disease-analysis.jpg' %}"
+                                alt="Mobile phone scanning plant leaf for AI disease detection"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div class="p-6 text-left">
+                            <h3 class="text-lg font-display font-bold text-foreground mb-2">
+                                Crop Disease Analysis
+                            </h3>
+                            <p class="text-sm text-muted-foreground leading-relaxed mb-4">
+                                Snap a photo of your crop and our AI identifies diseases in seconds with 95%+ accuracy. Get instant treatment recommendations before it spreads.
+                            </p>
+                            <a href="{% url 'disease_prediction' %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-3 transition-all duration-200">
+                                Learn More <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#0b2116] text-white/80 py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+                <div class="space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#2d5a43] flex items-center justify-center shadow-lg">
+                            <span class="text-white font-display font-extrabold text-xl">A</span>
+                        </div>
+                        <span class="font-display font-bold text-xl text-white">AgriBot</span>
+                    </div>
+                    <p class="text-[14px] leading-relaxed opacity-60 max-w-xs">
+                        An intelligent AI chatbot ecosystem designed to empower farmers with real-time crop guidance, disease predictions, and personalized agricultural insights.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <h4 class="font-display font-bold text-white text-lg">Contact Us</h4>
+                    <div class="space-y-4 text-[14px] opacity-70">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-[#2d5a43] mt-1 shrink-0"></i>
+                            <span>AgriBot HQ, Green Valley Tech Park, Bangalore, India — 560001</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-[#2d5a43] shrink-0"></i>
+                            <span>+91 98765 43210</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <h4 class="font-display font-bold text-white text-lg">Quick Links</h4>
+                    <ul class="space-y-3 text-[14px] opacity-70">
+                        <li class="flex items-center gap-2 hover:text-white transition-colors cursor-pointer">
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#2d5a43]"></i> Home
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-white transition-colors cursor-pointer">
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#2d5a43]"></i> About Us
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-white transition-colors cursor-pointer">
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#2d5a43]"></i> Crop Prediction
+                        </li>
+                        <li class="flex items-center gap-2 hover:text-white transition-colors cursor-pointer">
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-[#2d5a43]"></i> Fertilizer Prediction
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="space-y-6">
+                    <h4 class="font-display font-bold text-white text-lg">Stay Updated</h4>
+                    <p class="text-[14px] opacity-60">Get the latest agri-tech tips and government schemes directly.</p>
+                    <div class="relative flex items-center">
+                        <input
+                            type="email"
+                            placeholder="Enter email..."
+                            class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#2d5a43] transition-all"
+                        />
+                        <button class="absolute right-1.5 p-2 rounded-xl bg-[#2d5a43] text-white hover:brightness-110 transition-all">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-white/5 text-center">
+                <p class="text-[12px] opacity-40">
+                    © 2026 AgriBot. All rights reserved. Empowering farmers with AI.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="chat-fab" onclick="toggleChat()" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-200 animate-pulse-glow" aria-label="Open chatbot">
+        <i data-lucide="message-circle" class="w-6 h-6 text-primary-foreground"></i>
+    </button>
+
+    <div id="chatbot-popup" class="hidden fixed bottom-6 right-6 z-50 w-[380px] max-w-[calc(100vw-2rem)] h-[520px] glass-card flex flex-col overflow-hidden animate-fade-up shadow-2xl">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-border/50" style="background: var(--gradient-hero)">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                    <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <p class="text-sm font-display font-bold text-white">AgriBot Assistant</p>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-leaf animate-pulse"></span>
+                        <span class="text-xs text-white/80">Online</span>
+                    </div>
+                </div>
+            </div>
+            <button onclick="toggleChat()" class="p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors">
+                <i data-lucide="x" class="w-[18px] h-[18px]"></i>
+            </button>
+        </div>
+
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-card/50">
+            <div class="flex gap-2 justify-start">
+                <div class="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 mt-1">
+                    <i data-lucide="bot" class="w-3.5 h-3.5 text-primary"></i>
+                </div>
+                <div class="max-w-[75%] px-4 py-2.5 text-sm leading-relaxed rounded-2xl bg-muted text-foreground rounded-bl-md">
+                    Hello! 🌱 I'm AgriBot, your AI farming assistant. How can I help you today?
+                </div>
+            </div>
+        </div>
+
+        <form id="chat-form" class="flex items-center gap-2 px-4 py-3 border-t border-border/50 bg-card">
+            <input
+                id="chat-input"
+                type="text"
+                placeholder="Ask about crops, diseases..."
+                class="flex-1 px-4 py-2.5 rounded-xl bg-muted text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+                autocomplete="off"
+            />
+            <button type="submit" class="p-2.5 rounded-xl bg-primary text-primary-foreground hover:brightness-110 transition-all">
+                <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+        </form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // 1. Initialize Icons
+        lucide.createIcons();
+
+        // 2. Navigation & UI Toggles
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            const isHidden = menu.classList.contains('hidden');
+            icon.setAttribute('data-lucide', isHidden ? 'menu' : 'x');
+            lucide.createIcons();
+        }
+
+        function toggleChat() {
+            const popup = document.getElementById('chatbot-popup');
+            const fab = document.getElementById('chat-fab');
+            const isHidden = popup.classList.toggle('hidden');
+            
+            fab.style.display = isHidden ? 'flex' : 'none';
+            
+            if (!isHidden) {
+                document.getElementById('chat-input').focus();
+                scrollToBottom();
+            }
+        }
+
+        // 3. Integrated AJAX Chat Logic
+        function scrollToBottom() {
+            const container = document.getElementById('chat-messages');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function addMessage(text, sender) {
+            const container = document.getElementById('chat-messages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `flex gap-2 ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+
+            const botIcon = sender === 'bot' ? 
+                `<div class="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 mt-1"><i data-lucide="bot" class="w-3.5 h-3.5 text-primary"></i></div>` : '';
+            
+            const userIcon = sender === 'user' ? 
+                `<div class="w-7 h-7 rounded-lg bg-secondary/30 flex items-center justify-center shrink-0 mt-1"><i data-lucide="user" class="w-3.5 h-3.5 text-secondary-foreground"></i></div>` : '';
+
+            const bubbleClass = sender === 'user' ? 'bg-primary text-primary-foreground rounded-br-md' : 'bg-muted text-foreground rounded-bl-md';
+
+            msgDiv.innerHTML = `${botIcon}<div class="max-w-[75%] px-4 py-2.5 text-sm leading-relaxed rounded-2xl ${bubbleClass}">${text}</div>${userIcon}`;
+
+            container.appendChild(msgDiv);
+            lucide.createIcons();
+            scrollToBottom();
+        }
+
+        $(document).ready(function() {
+            $('#chat-form').on('submit', function(e) {
+                e.preventDefault();
+                const input = $('#chat-input');
+                const userMsg = input.val().trim();
+
+                if (userMsg !== '') {
+                    // UI: Add user message immediately
+                    addMessage(userMsg, 'user');
+                    input.val('');
+
+                    // API: Send to Django Backend (Consistency with your existing chatbot_view)
+                    $.ajax({
+                        url: '{% url "chatbot" %}', 
+                        type: 'POST',
+                        data: {
+                            'message': userMsg,
+                            'csrfmiddlewaretoken': '{{ csrf_token }}'
+                        },
+                        success: function(data) {
+                            // UI: Add real bot response from Keras model
+                            addMessage(data.response, 'bot');
+                        },
+                        error: function() {
+                            addMessage("I'm sorry, I'm having trouble connecting to the server. Please try again later.", 'bot');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

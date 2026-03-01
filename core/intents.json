@@ -1,0 +1,75 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "How are you", "Is anyone there?", "Hello", "Good day"],
+      "responses": [
+        "Hello! I am AgriBot. How can I help you with your crops today?",
+        "Good to see you! What agricultural advice do you need?"
+      ]
+    },
+    {
+      "tag": "rice_diseases",
+      "patterns": ["common diseases of rice crop", "rice blast", "bacterial leaf blight", "rice fungus", "brown spot rice"],
+      "responses": [
+        "Common rice diseases include: 1. Rice Blast (diamond-shaped lesions with gray centers), managed by tricyclazole or resistant varieties. 2. Bacterial Leaf Blight (yellowing/drying leaves), controlled by draining stagnant water and copper-based fungicides. 3. Sheath Blight, caused by Rhizoctonia solani and managed with Validamycin."
+      ]
+    },
+    {
+      "tag": "wheat_diseases",
+      "patterns": ["wheat diseases", "yellow rust wheat", "wheat smut control", "black rust wheat", "powdery mildew wheat"],
+      "responses": [
+        "Major wheat threats include: 1. Stripe/Yellow Rust (yellow stripes on leaves), treated with Propiconazole. 2. Loose Smut (black spore masses on heads), managed by seed treatment with Carbendazim. 3. Karnal Bunt, where grains partially turn to black powder, controlled by growing recommended varieties."
+      ]
+    },
+    {
+      "tag": "maize_management",
+      "patterns": ["maize pests", "corn diseases", "fall armyworm control", "maize leaf blight"],
+      "responses": [
+        "Maize is often affected by the Fall Armyworm (invasive grey-brown moth larvae) and Corn Flea Beetles. Management includes removing plant debris to reduce overwintering pests and using trap cropping. For diseases like Southern Corn Leaf Blight, avoid high humidity and use resistant cultivars."
+      ]
+    },
+    {
+      "tag": "sugarcane_cultivation",
+      "patterns": ["how to grow sugarcane", "sugarcane planting steps", "sugarcane pest management"],
+      "responses": [
+        "Sugarcane requires deep ploughing (30-60 cm) and loamy, well-drained soil. Planting is done via 'setts' with 2-3 buds. Key stages include Germination (0-60 days), Tillering (60-150 days), and Grand Growth. Avoid waterlogging to prevent rot and maintain high sugar levels."
+      ]
+    },
+    {
+      "tag": "vegetable_farming",
+      "patterns": ["vegetable diseases", "tomato blight", "bacterial wilt vegetables", "powdery mildew control"],
+      "responses": [
+        "Vegetables like tomatoes and peppers are susceptible to: 1. Powdery Mildew (white powdery growth), common in humid conditions. 2. Bacterial Wilt, which clogs the plant's vascular system. 3. Late Blight (water-soaked lesions). Management involves crop rotation and improved air circulation."
+      ]
+    },
+    {
+      "tag": "drip_irrigation",
+      "patterns": ["crop suitable for drip irrigation", "drip irrigation benefits", "trickle irrigation crops"],
+      "responses": [
+        "Drip irrigation is ideal for high-value row crops like tomatoes, peppers, and cucumbers, as well as orchards (apples, citrus) and vineyards. It delivers water at low rates (2-20 L/hr) directly to the root zone, reducing water stress and increasing yields by 20-40%."
+      ]
+    },
+    {
+      "tag": "govt_policies_2026",
+      "patterns": ["govt policies for farmer 2026", "budget 2026 agriculture", "Bharat VISTAAR", "new agriculture schemes"],
+      "responses": [
+        "Under Budget 2026, the government launched 'Bharat-VISTAAR', a multilingual AI platform for customized advisory. Other initiatives include the 'Coconut Promotion Scheme' to replace old trees, dedicated programs for cashew and cocoa branding, and capital subsidies for private veterinary colleges."
+      ]
+    },
+    {
+      "tag": "soil_health",
+      "patterns": ["how to improve soil health", "organic fertilizers", "tillage for soil", "green manure"],
+      "responses": [
+        "To improve soil health: 1. Reduce inversion tillage to preserve organic matter. 2. Use cover crops (like legumes) to fix nitrogen and reduce erosion. 3. Apply organic manures like FYM (Farmyard Manure) or compost. Healthy soil should have high organic matter and a diverse ecosystem of microbes."
+      ]
+    },
+    {
+      "tag": "organic_farming",
+      "patterns": ["organic farming techniques", "benefits of organic farming", "biological pest control"],
+      "responses": [
+        "Organic farming emphasizes non-synthetic inputs like green manure and bone meal. Techniques include polyculture (growing multiple crops) to increase biodiversity and Integrated Pest Management (IPM) using natural predators like ladybugs or Trichoderma fungi."
+      ]
+    }
+  ]
+}

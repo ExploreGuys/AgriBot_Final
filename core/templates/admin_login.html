@@ -1,0 +1,187 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — AgriBot</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ["Inter", "sans-serif"],
+            body: ["Poppins", "sans-serif"],
+          },
+          colors: {
+            forest: {
+              DEFAULT: "hsl(152, 55%, 28%)",
+              light: "hsl(145, 35%, 40%)",
+              dark: "hsl(150, 50%, 18%)",
+            },
+            primary: {
+              DEFAULT: "hsl(152, 55%, 28%)",
+              foreground: "hsl(60, 20%, 98%)",
+            },
+            background: "hsl(60, 20%, 98%)",
+            foreground: "hsl(150, 20%, 15%)",
+            border: "hsl(60, 10%, 88%)",
+          },
+          keyframes: {
+            "fade-up": {
+              "0%": { opacity: "0", transform: "translateY(30px)" },
+              "100%": { opacity: "1", transform: "translateY(0)" },
+            }
+          },
+          animation: {
+            "fade-up": "fade-up 0.5s ease-out forwards",
+          }
+        }
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer components {
+      .glass-card {
+        @apply bg-white rounded-[2rem] border border-[#e2e8f0] shadow-sm;
+      }
+      .gradient-forest {
+        background: linear-gradient(135deg, hsl(150, 50%, 18%), hsl(145, 45%, 28%), hsl(145, 35%, 40%));
+      }
+      .input-field {
+        @apply w-full pl-12 pr-4 py-4 rounded-2xl border border-[#e2e8f0] bg-white text-[#1e2e26] placeholder-[#94a3b8] focus:outline-none focus:ring-2 focus:ring-forest/20 focus:border-forest transition-all;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#f9f9f7] text-[#1e2e26] font-body antialiased min-h-screen flex items-center justify-center px-4">
+
+  <div class="w-full max-w-md animate-fade-up">
+    <div class="text-center mb-8">
+      <a href="{% url 'home' %}" class="inline-flex items-center gap-2 mb-4">
+        <div class="w-12 h-12 rounded-xl gradient-forest flex items-center justify-center">
+          <i data-lucide="bot" class="text-white w-7 h-7"></i>
+        </div>
+        <span class="font-heading text-2xl font-bold text-[#1e2e26]">
+          AGRI<span class="text-forest">BOT</span>
+        </span>
+      </a>
+      
+      <div class="flex items-center justify-center gap-2 mt-4">
+        <i data-lucide="shield-check" class="text-forest w-7 h-7"></i>
+        <h1 class="font-heading text-3xl font-bold text-[#1e2e26]">Admin Portal</h1>
+      </div>
+      <p class="text-gray-500 mt-2">Authorized personnel only</p>
+    </div>
+
+    <div class="glass-card p-10">
+      
+      {% if error %}
+        <div class="mb-5 p-3 rounded-xl bg-red-50 border border-red-100 text-red-600 text-xs text-center font-medium">
+          Invalid Credentials
+        </div>
+      {% endif %}
+
+      <form method="POST" action="{% url 'admin_login' %}" class="space-y-6">
+        {% csrf_token %}
+        
+        <div>
+          <label class="block text-sm font-semibold text-[#1e2e26] mb-3">Admin Email</label>
+          <div class="relative group">
+            <div class="absolute left-4 top-1/2 -translate-y-1/2 text-[#94a3b8]">
+              <i data-lucide="mail" class="h-5 w-5"></i>
+            </div>
+            <input
+              type="text"
+              name="admin_user"
+              placeholder="admin@agribot.com"
+              required
+              class="input-field"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-[#1e2e26] mb-3">Password</label>
+          <div class="relative group">
+            <div class="absolute left-4 top-1/2 -translate-y-1/2 text-[#94a3b8]">
+              <i data-lucide="lock" class="h-5 w-5"></i>
+            </div>
+            <input
+              id="password-input"
+              type="password"
+              name="admin_pass"
+              placeholder="••••••••"
+              required
+              class="input-field pr-12"
+            />
+            <button
+              type="button"
+              onclick="togglePassword()"
+              class="absolute right-4 top-1/2 -translate-y-1/2 text-[#94a3b8] hover:text-forest transition-colors"
+            >
+              <i id="eye-icon" data-lucide="eye" class="h-5 w-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-[#3d7a5a] hover:bg-[#2d5a42] text-white font-bold py-5 rounded-2xl transition-all duration-300 transform active:scale-[0.98] shadow-lg shadow-forest/10">
+          Access Admin Dashboard
+        </button>
+      </form>
+
+      <div class="mt-8 text-center">
+        <a href="{% url 'user_login' %}" class="text-[#3d7a5a] font-bold text-sm hover:underline flex items-center justify-center gap-2">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to User Login
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Password Visibility Toggle Logic
+    function togglePassword() {
+        const input = document.getElementById('password-input');
+        const iconElement = document.querySelector('#eye-icon');
+        
+        if (input.type === 'password') {
+            input.type = 'text';
+            iconElement.setAttribute('data-lucide', 'eye-off');
+        } else {
+            input.type = 'password';
+            iconElement.setAttribute('data-lucide', 'eye');
+        }
+        // Re-render icons after changing the attribute
+        lucide.createIcons();
+    }
+
+    // Django Admin Login Success Logic
+    {% if login_success %}
+    Swal.fire({
+        title: 'Success!',
+        text: 'Successfully Login',
+        icon: 'success',
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#3d7a5a'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = "{% url 'admin_dashboard' %}";
+        }
+    });
+    {% endif %}
+  </script>
+</body>
+</html>

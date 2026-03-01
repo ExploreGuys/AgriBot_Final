@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Prediction - AgriBot</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+                        body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: { DEFAULT: "hsl(152 45% 28%)", foreground: "hsl(80 30% 97%)" },
+                        border: "hsl(80 15% 88%)",
+                        background: "hsl(80 25% 97%)",
+                        foreground: "hsl(150 30% 10%)",
+                        destructive: { DEFAULT: "hsl(0 84.2% 60.2%)", foreground: "hsl(210 40% 98%)" },
+                        muted: { DEFAULT: "hsl(80 15% 92%)", foreground: "hsl(150 10% 40%)" },
+                        accent: { DEFAULT: "hsl(152 30% 90%)", foreground: "hsl(152 45% 20%)" },
+                    },
+                    animation: {
+                        "fade-up": "fadeUp 0.6s ease-out both",
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            from: { opacity: 0, transform: 'translateY(24px)' },
+                            to: { opacity: 1, transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/css">
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: hsl(80 25% 97%); color: hsl(150 30% 10%); }
+        .glass-card { background: hsla(80, 20%, 99%, 0.8); backdrop-filter: blur(12px); border: 1px solid hsla(80, 15%, 88%, 0.5); border-radius: 1rem; box-shadow: 0 4px 24px -4px hsl(150 30% 10% / 0.08); }
+        .btn-primary-gradient { background: linear-gradient(135deg, hsl(152 45% 28%), hsl(120 35% 40%)); color: white; border-radius: 1rem; transition: all 0.3s; }
+        .btn-primary-gradient:hover:not(:disabled) { transform: scale(1.02); filter: brightness(1.1); }
+        .btn-primary-gradient:disabled { opacity: 0.5; cursor: not-allowed; }
+        .section-padding { padding: 5rem 1.5rem; }
+    </style>
+</head>
+<body class="min-h-screen bg-background flex items-center justify-center section-padding">
+
+    <div class="w-full max-w-xl animate-fade-up">
+        <a href="{% url 'user_dashboard' %}" class="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-6 transition-colors">
+            <i data-lucide="arrow-left" class="w-4.5 h-4.5"></i> Back to Dashboard
+        </a>
+
+        <div class="glass-card p-8 md:p-10">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="w-12 h-12 rounded-2xl bg-destructive/10 flex items-center justify-center">
+                    <i data-lucide="shield-alert" class="text-destructive w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-display font-bold text-foreground">Plant Disease Prediction</h1>
+                    <p class="text-sm text-muted-foreground">Upload a crop leaf image to detect diseases</p>
+                </div>
+            </div>
+
+            <form action="{% url 'disease_prediction' %}" method="POST" enctype="multipart/form-data" id="disease-form" class="space-y-6">
+                {% csrf_token %}
+                <div class="space-y-2">
+                    <label class="text-sm font-medium text-foreground/80">Upload Crop Leaf Image</label>
+                    
+                    <div id="drop-zone" class="border-2 border-dashed border-border/60 rounded-2xl p-8 text-center cursor-pointer hover:border-primary/40 hover:bg-accent/30 transition-colors relative">
+                        <input type="file" name="image" id="file-input" accept="image/*" class="hidden" required>
+                        
+                        <div id="upload-placeholder" class="flex flex-col items-center gap-3 text-muted-foreground">
+                            <div class="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center">
+                                <i data-lucide="image" class="w-6 h-6"></i>
+                            </div>
+                            <p class="text-sm font-medium">Click to upload or drag & drop</p>
+                            <p class="text-xs">PNG, JPG up to 10MB</p>
+                        </div>
+
+                        <div id="image-preview-container" class="hidden">
+                            <img id="image-preview" src="" alt="Preview" class="max-h-48 mx-auto rounded-xl shadow-md object-contain">
+                        </div>
+                    </div>
+                    
+                    <p id="file-name-display" class="hidden text-xs text-muted-foreground font-medium"></p>
+                </div>
+
+                <button type="submit" id="submit-btn" disabled class="w-full btn-primary-gradient h-12 text-base font-semibold shadow-lg flex items-center justify-center gap-2">
+                    <i data-lucide="upload" class="w-5 h-5"></i> Predict Disease
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        const fileInput = document.getElementById('file-input');
+        const dropZone = document.getElementById('drop-zone');
+        const placeholder = document.getElementById('upload-placeholder');
+        const previewContainer = document.getElementById('image-preview-container');
+        const previewImg = document.getElementById('image-preview');
+        const fileNameDisplay = document.getElementById('file-name-display');
+        const submitBtn = document.getElementById('submit-btn');
+
+        // Handle Click to Upload
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        // Handle File Selection
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        });
+
+        function handleFile(file) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const base64Image = e.target.result;
+                
+                // Show Preview
+                previewImg.src = base64Image;
+                placeholder.classList.add('hidden');
+                previewContainer.classList.remove('hidden');
+                
+                // Show Filename
+                fileNameDisplay.textContent = `Selected: ${file.name}`;
+                fileNameDisplay.classList.remove('hidden');
+                
+                // Enable Button
+                submitBtn.disabled = false;
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        // Drag and Drop Logic
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-primary/40', 'bg-accent/30');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-primary/40', 'bg-accent/30');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-primary/40', 'bg-accent/30');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                // Manually set the file input files
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(file);
+                fileInput.files = dataTransfer.files;
+                handleFile(file);
+            }
+        });
+    </script>
+</body>
+</html>

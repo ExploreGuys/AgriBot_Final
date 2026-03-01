@@ -1,0 +1,230 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — AgriBot</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ["Inter", "sans-serif"],
+            body: ["Poppins", "sans-serif"],
+          },
+          colors: {
+            forest: {
+              DEFAULT: "hsl(145, 45%, 28%)",
+              light: "hsl(145, 35%, 40%)",
+              dark: "hsl(150, 50%, 18%)",
+            },
+            primary: {
+              DEFAULT: "hsl(145, 45%, 28%)",
+            },
+            background: "hsl(60, 20%, 98%)",
+            foreground: "hsl(150, 20%, 15%)",
+            border: "hsl(60, 10%, 88%)",
+          },
+          keyframes: {
+            "fade-up": {
+              "0%": { opacity: "0", transform: "translateY(30px)" },
+              "100%": { opacity: "1", transform: "translateY(0)" },
+            }
+          },
+          animation: {
+            "fade-up": "fade-up 0.5s ease-out forwards",
+          }
+        }
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer components {
+      .glass-card {
+        @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-lg;
+      }
+      .gradient-forest {
+        background: linear-gradient(135deg, hsl(150, 50%, 18%), hsl(145, 45%, 28%), hsl(145, 35%, 40%));
+      }
+      .btn-orange {
+        @apply bg-[#f2801a] text-white font-heading font-semibold px-8 py-3 rounded-full transition-all duration-300 hover:shadow-lg hover:scale-105;
+      }
+      .input-field {
+        @apply w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 bg-white text-[#1e2e26] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-forest/50 transition-all;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#f9f9f7] text-[#1e2e26] font-body antialiased min-h-screen flex items-center justify-center px-4 py-20">
+
+  <div class="w-full max-w-lg animate-fade-up">
+    <div class="text-center mb-8">
+      <a href="{% url 'home' %}" class="inline-flex items-center gap-2 mb-4">
+        <div class="w-12 h-12 rounded-xl gradient-forest flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </div>
+        <span class="font-heading text-2xl font-bold text-[#1e2e26]">
+          AGRI<span class="text-forest">BOT</span>
+        </span>
+      </a>
+      <h1 class="font-heading text-3xl font-bold text-[#1e2e26] mt-4">Create Your Account</h1>
+      <p class="text-gray-500 mt-2">Join the smart farming revolution</p>
+    </div>
+
+    <div class="glass-card rounded-2xl p-8">
+      {% if error_msg %}
+        <div class="mb-6 p-4 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm">
+          {{ error_msg }}
+        </div>
+      {% endif %}
+
+      <form method="POST" enctype="multipart/form-data" action="{% url 'register' %}" class="space-y-4">
+        {% csrf_token %}
+        
+        <div class="flex justify-center mb-2">
+          <label class="cursor-pointer group relative text-center">
+            <div id="image-preview-container" class="w-24 h-24 rounded-full border-2 border-dashed border-gray-200 group-hover:border-forest transition-colors flex items-center justify-center overflow-hidden bg-gray-50">
+              <svg id="upload-placeholder" class="w-8 h-8 text-gray-400 group-hover:text-forest transition-colors" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+              <img id="profile-img-preview" src="" class="hidden w-full h-full object-cover" alt="Profile Preview">
+            </div>
+            <input type="file" name="picture" id="profile-upload" accept="image/*" class="hidden" />
+            <span class="block text-[10px] uppercase tracking-wider font-bold text-gray-400 mt-2">Upload Profile Photo</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5 ml-1">Full Name</label>
+            <div class="relative">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" name="fullname" placeholder="FULL NAME" required class="input-field" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5 ml-1">Username</label>
+            <div class="relative">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-3-3.87"/><path d="M4 21v-2a4 4 0 0 1 3-3.87"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" name="username" placeholder="USERNAME" required class="input-field" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5 ml-1">Email Address</label>
+          <div class="relative">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <input type="email" name="email" placeholder="EMAIL ADDRESS" required class="input-field" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5 ml-1">Contact Number</label>
+            <div class="relative">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <input type="text" name="contact" placeholder="CONTACT NUMBER" required class="input-field" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5 ml-1">Password</label>
+            <div class="relative">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input id="password-input" type="password" name="password" placeholder="PASSWORD" required class="input-field pr-12" />
+              <button type="button" id="toggle-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-forest transition-colors">
+                <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="eye-off-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5 ml-1">City</label>
+            <div class="relative">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <input type="text" name="city" placeholder="CITY" required class="input-field" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1.5 ml-1">State</label>
+            <div class="relative">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <input type="text" name="state" placeholder="STATE" required class="input-field" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-orange w-full text-center py-3 rounded-xl mt-4 shadow-orange-glow">
+          Register Account
+        </button>
+      </form>
+
+      <p class="text-center text-sm text-gray-500 mt-6">
+        Already have an account? 
+        <a href="{% url 'user_login' %}" class="text-forest font-semibold hover:underline">Sign in here</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Profile Picture Preview Logic
+    const profileUpload = document.getElementById('profile-upload');
+    const profilePreview = document.getElementById('profile-img-preview');
+    const uploadPlaceholder = document.getElementById('upload-placeholder');
+
+    profileUpload?.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          profilePreview.src = event.target.result;
+          profilePreview.classList.remove('hidden');
+          uploadPlaceholder.classList.add('hidden');
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Toggle Password Visibility
+    const passwordInput = document.getElementById('password-input');
+    const toggleBtn = document.getElementById('toggle-password');
+    const eyeIcon = document.getElementById('eye-icon');
+    const eyeOffIcon = document.getElementById('eye-off-icon');
+
+    toggleBtn?.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      eyeIcon.classList.toggle('hidden');
+      eyeOffIcon.classList.toggle('hidden');
+    });
+
+    // Django Success Message Handling
+    {% if success_msg %}
+    Swal.fire({
+        title: 'Success!',
+        text: 'Successfully Registered. Wait For Approval.',
+        icon: 'success',
+        confirmButtonText: 'OK',
+        confirmButtonColor: 'hsl(145, 45%, 28%)',
+        background: '#ffffff',
+        color: '#545454'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = "{% url 'home' %}";
+        }
+    });
+    {% endif %}
+  </script>
+</body>
+</html>

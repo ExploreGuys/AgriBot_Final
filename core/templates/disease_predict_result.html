@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Analysis Result - AgriBot</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+                        body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: { DEFAULT: "hsl(152 45% 28%)", foreground: "hsl(80 30% 97%)" },
+                        secondary: { DEFAULT: "hsl(42 60% 56%)", foreground: "hsl(150 30% 10%)" },
+                        destructive: { DEFAULT: "hsl(0 84.2% 60.2%)", foreground: "hsl(210 40% 98%)" },
+                        border: "hsl(80 15% 88%)",
+                        background: "hsl(80 25% 97%)",
+                        foreground: "hsl(150 30% 10%)",
+                        muted: { DEFAULT: "hsl(80 15% 92%)", foreground: "hsl(150 10% 40%)" },
+                        accent: { DEFAULT: "hsl(152 30% 90%)", foreground: "hsl(152 45% 20%)" },
+                    },
+                    animation: {
+                        "fade-up": "fadeUp 0.6s ease-out both",
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            from: { opacity: 0, transform: 'translateY(24px)' },
+                            to: { opacity: 1, transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/css">
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: hsl(80 25% 97%); color: hsl(150 30% 10%); }
+        .glass-card { background: hsla(80, 20%, 99%, 0.8); backdrop-filter: blur(12px); border: 1px solid hsla(80, 15%, 88%, 0.5); border-radius: 1rem; box-shadow: 0 4px 24px -4px hsl(150 30% 10% / 0.08); }
+        .btn-primary-gradient { background: linear-gradient(135deg, hsl(152 45% 28%), hsl(120 35% 40%)); color: white; border-radius: 1rem; transition: all 0.3s; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-primary-gradient:hover { transform: scale(1.05); filter: brightness(1.1); }
+        .section-padding { padding: 5rem 1.5rem; }
+    </style>
+</head>
+<body class="min-h-screen bg-background flex items-center justify-center section-padding">
+
+    <div class="w-full max-w-2xl animate-fade-up">
+        <div class="glass-card p-8 md:p-12">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-14 h-14 rounded-2xl bg-destructive/10 flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-alert" class="text-destructive w-7 h-7"></i>
+                </div>
+                <div>
+                    <p class="text-sm text-muted-foreground uppercase tracking-wider font-semibold">Diagnosis for {{ details.crop }}</p>
+                    <h1 class="text-3xl font-display font-bold text-foreground">{{ details.disease }}</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 mb-8 bg-amber-50 border border-amber-100 rounded-xl px-4 py-2 w-fit">
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
+                <span class="font-bold text-amber-700 text-sm">Status: Action Required</span>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-accent/40 rounded-2xl p-6 border border-white/20">
+                    <h3 class="font-display font-bold text-foreground mb-3 flex items-center gap-2">
+                        <i data-lucide="info" class="w-5 h-5 text-primary"></i> Cause of Disease
+                    </h3>
+                    <p class="text-sm text-muted-foreground leading-relaxed text-justify">
+                        {{ details.cause }}
+                    </p>
+                </div>
+
+                <div class="bg-primary/5 rounded-2xl p-6 border border-primary/10">
+                    <h3 class="font-display font-bold text-foreground mb-4 flex items-center gap-2 text-primary">
+                        <i data-lucide="check-circle" class="w-5 h-5"></i> How to Prevent/Cure
+                    </h3>
+                    <div class="space-y-3">
+                        {% for step in details.prevention %}
+                        <div class="flex gap-3 items-start text-sm text-muted-foreground">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">{{ forloop.counter }}</span>
+                            <p class="leading-relaxed">{{ step }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 justify-center mt-10">
+                <a href="{% url 'disease_prediction' %}" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-border text-sm font-semibold hover:bg-muted transition-all">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Check Another Leaf
+                </a>
+                <a href="{% url 'user_dashboard' %}" class="btn-primary-gradient inline-flex items-center gap-2 px-8 py-2.5 text-sm font-semibold shadow-lg">
+                    <i data-lucide="home" class="w-4 h-4 text-white"></i> Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
